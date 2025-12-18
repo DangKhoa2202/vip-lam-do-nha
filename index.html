@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Món Quà Ngủ Ngon Huyền Ảo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #00001a; /* Nền tối sâu để neon nổi bật */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+            color: #e0f7fa;
+            position: relative;
+            transition: background 1s ease-in-out; /* Chuyển nền mượt mà */
+        }
+
+        /* Nút bấm khởi đầu */
+        #start-btn {
+            position: relative;
+            padding: 18px 35px;
+            font-size: 1.1rem;
+            font-family: 'Orbitron', sans-serif;
+            color: #0ff; /* Màu chữ xanh neon */
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #0ff;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #0ff, 0 0 20px rgba(0, 255, 255, 0.5); /* Đổ bóng neon */
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        #start-btn:hover {
+            background: #0ff;
+            color: #000;
+            box-shadow: 0 0 20px #0ff, 0 0 30px rgba(0, 255, 255, 0.8);
+            transform: scale(1.05);
+        }
+
+        /* Khung thiệp (ẩn lúc đầu) */
+        .card {
+            display: none; /* Ẩn đi khi chưa bấm */
+            position: relative;
+            text-align: center;
+            padding: 50px 40px;
+            background: rgba(0, 0, 0, 0.5); /* Nền đen mờ */
+            border-radius: 25px;
+            backdrop-filter: blur(12px);
+            border: 2px solid;
+            border-image: linear-gradient(45deg, #0ff, #f0f) 1; /* Viền neon chuyển màu */
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.6), 0 0 50px rgba(255, 0, 255, 0.4);
+            max-width: 480px;
+            z-index: 10;
+            opacity: 0; /* Bắt đầu với opacity 0 */
+            transform: scale(0.8); /* Bắt đầu với kích thước nhỏ hơn */
+            animation: card-reveal 1.5s forwards; /* Hiệu ứng bật ra */
+        }
+
+        @keyframes card-reveal {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .h1-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 5px;
+            color: #ff0; /* Vàng neon */
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2em; /* Kích thước nhỏ hơn để vừa khung */
+            margin: 0;
+            background: linear-gradient(45deg, #0ff, #f0f); /* Gradient xanh - hồng */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+            line-height: 1.2; /* Tối ưu hiển thị nhiều dòng */
+        }
+
+        p {
+            font-size: 1em;
+            line-height: 1.6;
+            color: #b3e5fc;
+            margin: 20px 0;
+            font-weight: 400;
+        }
+
+        .emoji-group {
+            font-size: 2.2em;
+            margin-top: 25px;
+            filter: drop-shadow(0 0 10px #f0f);
+        }
+
+        /* Ngôi sao nhỏ lấp lánh (nhiều màu neon) */
+        .neon-star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            filter: blur(1px);
+            opacity: 0; /* Ẩn lúc đầu */
+            animation: neon-twinkle var(--t) ease-in-out infinite forwards;
+            box-shadow: 0 0 5px var(--star-color), 0 0 10px var(--star-color);
+        }
+
+        @keyframes neon-twinkle {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+
+        /* Sao băng neon dài và rực rỡ */
+        .shooting-star {
+            position: absolute;
+            width: 150px; /* Chiều dài sao băng */
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--star-color-start), var(--star-color-end));
+            filter: drop-shadow(0 0 10px var(--star-color-end));
+            animation: meteor-shower var(--duration) linear infinite;
+            transform-origin: 100% 50%;
+            opacity: 0; /* Ẩn lúc đầu */
+        }
+
+        @keyframes meteor-shower {
+            0% {
+                transform: translate(0, 0) rotate(45deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translate(150vw, 150vh) rotate(45deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="start-btn" onclick="revealMagic()">Bấm để nhận quà ✨</button>
+
+    <div class="card" id="main-card">
+        <div class="h1-label">Tốt lắm mới cho xem</div>
+        <h1>Ngủ đi mày! Giờ còn lướt tik tok</h1>
+        <p>Thế giới ngoài kia đã tắt đèn rồi, bạn cũng nghỉ ngơi thôi. Chúc bạn có một giấc mơ rực rỡ nhất :>>></p>
+        <div class="emoji-group">🌙💤✨🌌</div>
+        <div class="h1-label" style="font-size: 0.6em; margin-top: 20px;"></div>
+    </div>
+
+    <script>
+        const starColors = [
+            '#0ff', // Cyan
+            '#f0f', // Magenta
+            '#ff0', // Yellow
+            '#0f0', // Green
+            '#f00'  // Red
+        ];
+
+        function revealMagic() {
+            // Ẩn nút bấm
+            document.getElementById('start-btn').style.display = 'none';
+
+            // Hiện thiệp
+            document.getElementById('main-card').style.display = 'block';
+
+            // Đổi màu nền sang bầu trời neon
+            document.body.style.background = "linear-gradient(135deg, #000033 0%, #200020 50%, #000033 100%)";
+
+            // Tạo các ngôi sao neon lấp lánh
+            const numNeonStars = 200;
+            for (let i = 0; i < numNeonStars; i++) {
+                let star = document.createElement('div');
+                star.className = 'neon-star';
+                let size = Math.random() * 2 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.setProperty('--t', Math.random() * 4 + 2 + 's');
+                star.style.animationDelay = Math.random() * 6 + 's';
+                
+                // Chọn màu ngẫu nhiên cho sao tĩnh
+                const randomColor = starColors[Math.floor(Math.random() * starColors.length)];
+                star.style.setProperty('--star-color', randomColor);
+
+                document.body.appendChild(star);
+            }
+
+            // Tạo hiệu ứng mưa sao băng
+            const numShootingStars = 20; // Số lượng sao băng đồng thời
+            for (let i = 0; i < numShootingStars; i++) {
+                let sStar = document.createElement('div');
+                sStar.className = 'shooting-star';
+                sStar.style.top = Math.random() * 80 - 20 + '%';
+                sStar.style.left = Math.random() * 80 + 20 + '%';
+                sStar.style.setProperty('--duration', Math.random() * 4 + 3 + 's');
+                sStar.style.animationDelay = Math.random() * 6 + 's';
+                
+                // Chọn màu ngẫu nhiên cho sao băng
+                const randomColorStart = starColors[Math.floor(Math.random() * starColors.length)];
+                const randomColorEnd = starColors[Math.floor(Math.random() * starColors.length)];
+                sStar.style.setProperty('--star-color-start', randomColorStart);
+                sStar.style.setProperty('--star-color-end', randomColorEnd);
+
+                document.body.appendChild(sStar);
+            }
+        }
+    </script>
+</body>
+</html>
